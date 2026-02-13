@@ -1,0 +1,275 @@
+@import "tailwindcss";
+
+:root {
+  --background: #ffffff;
+  --foreground: #171717;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-geist-sans);
+  --font-mono: var(--font-geist-mono);
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --background: #0a0a0a;
+    --foreground: #ededed;
+  }
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family: Arial, Helvetica, sans-serif;
+}
+@keyframes gradientMove {
+  0% { background-position: 0% 50%; }
+  50% { background-position: 100% 50%; }
+  100% { background-position: 0% 50%; }
+}
+
+.animate-gradient {
+  background-size: 300% 300%;
+  animation: gradientMove 12s ease infinite;
+}
+/* Spider cinematic background */
+.spider-bg{
+  background: radial-gradient(circle at 20% 20%, #1a0000, #000814 60%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* moving glow */
+.spider-bg::before{
+  content:"";
+  position:absolute;
+  width:600px;
+  height:600px;
+  background: radial-gradient(circle, rgba(255,0,0,0.25), transparent 70%);
+  top:-200px;
+  left:-200px;
+  animation: floatGlow 8s infinite alternate ease-in-out;
+}
+
+@keyframes floatGlow{
+  from{ transform: translate(0,0); }
+  to{ transform: translate(120px,80px); }
+}
+
+/* typing dots */
+.dot{
+  width:8px;
+  height:8px;
+  background:#444;
+  border-radius:50%;
+  animation:bounce 1.4s infinite;
+}
+
+@keyframes bounce{
+  0%,80%,100%{ transform: scale(0); }
+  40%{ transform: scale(1); }
+}
+.spider-bg{
+  background: radial-gradient(circle at 10% 10%, #1a0000, #020617 70%);
+  position: relative;
+  overflow: hidden;
+}
+
+/* floating glow orb */
+.spider-bg::before{
+  content:"";
+  position:absolute;
+  width:500px;
+  height:500px;
+  background: radial-gradient(circle, rgba(255,0,0,0.18), transparent 70%);
+  top:-150px;
+  left:-150px;
+  animation: float 10s infinite alternate ease-in-out;
+}
+
+@keyframes float{
+  to{
+    transform: translate(120px,80px);
+  }
+}
+@keyframes messagePop{
+  from{
+    opacity:0;
+    transform: translateY(10px) scale(.96);
+  }
+  to{
+    opacity:1;
+    transform: translateY(0) scale(1);
+  }
+}
+
+.animate-messagePop{
+  animation: messagePop .25s ease-out;
+}
+@keyframes shimmer{
+  0%{ background-position: -200% center; }
+  100%{ background-position: 200% center; }
+}
+
+.animate-shimmer{
+  background-size: 200% auto;
+  animation: shimmer 4s linear infinite;
+}
+.typing-box{
+  display:flex;
+  gap:6px;
+  background:white;
+  padding:10px 14px;
+  border-radius:14px;
+}
+
+.typing-box span{
+  width:8px;
+  height:8px;
+  background:#555;
+  border-radius:50%;
+  animation: blink 1.4s infinite;
+}
+
+.typing-box span:nth-child(2){
+  animation-delay:.2s;
+}
+.typing-box span:nth-child(3){
+  animation-delay:.4s;
+}
+
+@keyframes blink{
+  0%,80%,100%{ opacity:.2; transform:scale(.7);}
+  40%{ opacity:1; transform:scale(1);}
+}
+.jarvis-bg{
+  background: radial-gradient(circle at 20% 20%, #020617, #000000 70%);
+  position:relative;
+  overflow:hidden;
+}
+
+/* scanning glow */
+.jarvis-bg::before{
+  content:"";
+  position:absolute;
+  width:700px;
+  height:700px;
+  background: radial-gradient(circle, rgba(0,255,255,.08), transparent 70%);
+  animation: float 12s infinite alternate ease-in-out;
+}
+
+@keyframes float{
+  to{
+    transform: translate(120px, 80px);
+  }
+}
+.hud-panel{
+  backdrop-filter: blur(30px);
+  background: rgba(0,20,30,.55);
+  border:1px solid rgba(0,255,255,.15);
+  box-shadow:0 0 60px rgba(0,255,255,.08);
+}
+.hud-header{
+  display:flex;
+  justify-content:space-between;
+  align-items:center;
+  padding:18px 24px;
+  border-bottom:1px solid rgba(0,255,255,.15);
+}
+
+.jarvis-title{
+  font-size:26px;
+  letter-spacing:4px;
+  color:#67e8f9;
+  text-shadow:0 0 12px rgba(0,255,255,.6);
+}
+
+.status{
+  color:#22c55e;
+  font-weight:600;
+  text-shadow:0 0 8px #22c55e;
+}
+.chat-bubble{
+  max-width:75%;
+  padding:14px 18px;
+  border-radius:16px;
+  line-height:1.5;
+}
+
+.user-bubble{
+  background:rgba(0,255,255,.12);
+  border:1px solid rgba(0,255,255,.35);
+  color:#a5f3fc;
+}
+
+.ai-bubble{
+  background:rgba(255,255,255,.04);
+  border:1px solid rgba(0,255,255,.18);
+  color:#e0f2fe;
+}
+.hud-input{
+  display:flex;
+  gap:12px;
+  padding:16px;
+  border-top:1px solid rgba(0,255,255,.15);
+  background:rgba(0,0,0,.35);
+}
+
+.jarvis-input{
+  flex:1;
+  padding:14px;
+  border-radius:12px;
+  background:rgba(0,0,0,.6);
+  border:1px solid rgba(0,255,255,.2);
+  color:#67e8f9;
+  outline:none;
+}
+
+.jarvis-input:focus{
+  box-shadow:0 0 18px rgba(0,255,255,.45);
+}
+.jarvis-button{
+  padding:12px 22px;
+  border-radius:12px;
+  background:rgba(0,255,255,.15);
+  border:1px solid rgba(0,255,255,.5);
+  color:#67e8f9;
+  font-weight:600;
+  letter-spacing:1px;
+  transition:.25s;
+}
+
+.jarvis-button:hover{
+  transform:translateY(-2px);
+  box-shadow:0 0 20px rgba(0,255,255,.6);
+}
+.typing span{
+  width:6px;
+  height:6px;
+  margin-right:4px;
+  border-radius:50%;
+  background:#67e8f9;
+  display:inline-block;
+  animation: blink 1.4s infinite;
+}
+
+@keyframes blink{
+  0%,80%,100%{opacity:.2}
+  40%{opacity:1}
+}
+@keyframes rise{
+  from{
+    opacity:0;
+    transform:translateY(8px);
+  }
+  to{
+    opacity:1;
+    transform:translateY(0);
+  }
+}
+
+.animate-rise{
+  animation: rise .25s ease-out;
+}
